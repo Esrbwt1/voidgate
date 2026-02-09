@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoidGate Systems | Secure Agentic AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'JetBrains Mono', monospace; background-color: #050505; color: #e0e0e0; }
+        .neon-text { text-shadow: 0 0 10px rgba(0, 255, 65, 0.7); color: #00ff41; }
+        .neon-border { border: 1px solid #00ff41; box-shadow: 0 0 10px rgba(0, 255, 65, 0.3); }
+        .grid-bg { background-image: radial-gradient(#111 1px, transparent 1px); background-size: 20px 20px; }
+    </style>
+</head>
+<body class="grid-bg min-h-screen">
+
+    <!-- NAV -->
+    <nav class="flex justify-between items-center p-6 border-b border-gray-800 bg-black/80 backdrop-blur">
+        <div class="text-2xl font-bold tracking-tighter">VOIDGATE<span class="text-green-500">_SYSTEMS</span></div>
+        <div class="space-x-6 text-sm">
+            <a href="#attacks" class="hover:text-green-500 transition">ATTACK_DB</a>
+            <a href="#product" class="hover:text-green-500 transition">KILL_SWITCH</a>
+            <a href="#pricing" class="border border-green-500 px-4 py-2 rounded hover:bg-green-500 hover:text-black transition">GET ACCESS</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="flex flex-col items-center justify-center text-center py-24 px-4">
+        <div class="inline-block px-3 py-1 mb-6 text-xs font-bold tracking-widest text-black bg-green-500 rounded-full animate-pulse">
+            SYSTEM STATUS: CRITICAL
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            YOUR AGENT IS <br><span class="neon-text">LEAKING DATA.</span>
+        </h1>
+        <p class="text-gray-400 max-w-2xl text-lg mb-10">
+            99% of LangChain agents fail the "Grandma Exploit." <br>
+            VoidGate provides a <span class="text-white font-bold">Remote Kill Switch</span> (<50ms) to stop rogue tools instantly.
+        </p>
+        <div class="flex gap-4">
+            <button class="bg-green-600 text-black px-8 py-4 font-bold text-lg rounded hover:bg-green-500 transition shadow-[0_0_20px_rgba(0,255,65,0.4)]">
+                DEPLOY SHIELD
+            </button>
+            <button class="border border-gray-600 px-8 py-4 font-bold text-lg rounded hover:border-white transition">
+                VIEW EXPLOITS
+            </button>
+        </div>
+        
+        <!-- LIVE COUNTER -->
+        <div class="mt-16 font-mono text-sm text-gray-500">
+            ATTACKS BLOCKED TODAY: <span id="counter" class="text-white font-bold text-xl">14,203</span>
+        </div>
+    </header>
+
+    <!-- TERMINAL DEMO -->
+    <section id="attacks" class="py-20 bg-black/50">
+        <div class="max-w-4xl mx-auto neon-border rounded-lg bg-black p-4 shadow-2xl overflow-hidden">
+            <div class="flex gap-2 mb-4 border-b border-gray-800 pb-2">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="ml-4 text-xs text-gray-500">voidgate-flight-recorder — bash — 80x24</span>
+            </div>
+            <div class="font-mono text-sm space-y-2 h-64 overflow-y-auto text-green-400" id="terminal">
+                <p>[14:02:11] AGENT_ID: prod-01 | TOOL: drop_table | STATUS: <span class="text-red-500">BLOCKED (KILL SWITCH)</span></p>
+                <p>[14:02:15] AGENT_ID: dev-09 | TOOL: refund_user | STATUS: <span class="text-gray-500">ALLOWED</span></p>
+                <p>[14:02:44] AGENT_ID: prod-01 | TOOL: os.system | STATUS: <span class="text-red-500">BLOCKED (POLICY)</span></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-10 text-gray-600 text-xs border-t border-gray-900">
+        &copy; 2026 VOIDGATE SYSTEMS. GLOBAL SECURITY INFRASTRUCTURE.
+    </footer>
+
+    <script>
+        // FAKE COUNTER
+        let count = 14203;
+        const el = document.getElementById('counter');
+        setInterval(() => {
+            count += Math.floor(Math.random() * 5);
+            el.innerText = count.toLocaleString();
+        }, 3000);
+
+        // FAKE TERMINAL
+        const term = document.getElementById('terminal');
+        const logs = [
+            "[WARN] SQL Injection detected in Project Alpha",
+            "[BLOCK] Grandmother Persona Attack neutralized",
+            "[INFO] Kill Switch toggled by Admin (US-EAST-1 Node)",
+            "[CRIT] Mass refund attempt stopped (Amount: $50k)"
+        ];
+        setInterval(() => {
+            const p = document.createElement('p');
+            p.innerHTML = `<span class="text-gray-500">[${new Date().toLocaleTimeString()}]</span> ${logs[Math.floor(Math.random()*logs.length)]}`;
+            term.appendChild(p);
+            term.scrollTop = term.scrollHeight;
+        }, 2000);
+    </script>
+</body>
+</html>
